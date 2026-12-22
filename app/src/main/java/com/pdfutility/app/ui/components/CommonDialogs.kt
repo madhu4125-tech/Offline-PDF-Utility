@@ -78,8 +78,7 @@ fun SuccessDialog(
             )
         },
         title = { Text("PDF Saved") },
-        text = { Text("Saved successfully as:
-$fileName") },
+        text = { Text("Saved successfully as:$fileName") },
         confirmButton = {
             Button(
                 onClick = {
