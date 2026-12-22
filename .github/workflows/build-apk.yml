@@ -1,10 +1,10 @@
 name: Build APK to Releases
 
 on:
-  workflow_dispatch: # Manual trigger from the Actions tab so edits don't spam releases
+  workflow_dispatch:
 
 permissions:
-  contents: write # Required to create GitHub Releases and upload the APK
+  contents: write
 
 jobs:
   build-release:
@@ -30,13 +30,13 @@ jobs:
 
       - name: Rename APK with build number
         run: |
-          mv app/build/outputs/apk/debug/app-debug.apk OfflinePDF-v1.0.${{ github.run_number }}.apk
+          mv app/build/outputs/apk/debug/app-debug.apk OfflinePDF-v2.0.${{ github.run_number }}.apk
 
       - name: Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Offline PDF Utility v1.0.${{ github.run_number }}
-          body: "Automated APK build #${{ github.run_number }}. Download the `.apk` file below."
-          files: OfflinePDF-v1.0.${{ github.run_number }}.apk
+          tag_name: v2.0.${{ github.run_number }}
+          name: Offline PDF Utility v2.0.${{ github.run_number }}
+          body: "Automated V2 APK build #${{ github.run_number }} (Visual Page Grid, Images+PDF Merge, Watermark, Compression, Share-To). Download the `.apk` file below."
+          files: OfflinePDF-v2.0.${{ github.run_number }}.apk
           fail_on_unmatched_files: true
