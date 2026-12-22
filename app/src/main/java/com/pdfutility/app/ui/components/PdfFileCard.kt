@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.PictureAsPdf
@@ -47,7 +48,7 @@ fun PdfFileCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = Icons.Default.PictureAsPdf,
+                imageVector = if (item.isImage) Icons.Default.Image else Icons.Default.PictureAsPdf,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(28.dp)
@@ -61,6 +62,7 @@ fun PdfFileCard(
                     overflow = TextOverflow.Ellipsis
                 )
                 val subtitle = when {
+                    item.isImage -> "Image (auto-fits to A4)"
                     item.pageCount == -1 -> "Password protected"
                     item.pageCount == 1 -> "1 page"
                     item.pageCount > 1 -> "${item.pageCount} pages"

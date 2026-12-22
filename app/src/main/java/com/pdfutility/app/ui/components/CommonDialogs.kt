@@ -32,7 +32,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun ProcessingOverlay() {
+fun ProcessingOverlay(label: String = "Processing PDF...") {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -53,7 +53,7 @@ fun ProcessingOverlay() {
             ) {
                 CircularProgressIndicator()
                 Spacer(modifier = Modifier.height(12.dp))
-                Text("Processing PDF...", style = MaterialTheme.typography.bodyMedium)
+                Text(label, style = MaterialTheme.typography.bodyMedium)
             }
         }
     }
@@ -78,7 +78,7 @@ fun SuccessDialog(
             )
         },
         title = { Text("PDF Saved") },
-        text = { Text("Saved successfully as:$fileName") },
+        text = { Text("Saved successfully as:\n$fileName") },
         confirmButton = {
             Button(
                 onClick = {

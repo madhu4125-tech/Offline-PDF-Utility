@@ -34,7 +34,9 @@ fun MergeScreen(
     state: PdfUiState,
     viewModel: PdfViewModel
 ) {
-    val pickPdfsLauncher = rememberLauncherForActivityResult(
+    val mimeTypes = arrayOf("application/pdf", "image/jpeg", "image/png", "image/webp")
+
+    val pickFilesLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenMultipleDocuments()
     ) { uris ->
         viewModel.addMergeFiles(uris)
@@ -62,20 +64,20 @@ fun MergeScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Combine multiple PDFs into one",
+                    text = "Merge PDFs & Photos into One",
                     style = MaterialTheme.typography.titleMedium
                 )
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = "100% offline. Select 2 or more PDF files to begin.",
+                    text = "Pick PDFs or gallery images (auto-scaled to A4), or Share directly from WhatsApp/Files.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(20.dp))
-                Button(onClick = { pickPdfsLauncher.launch(arrayOf("application/pdf")) }) {
+                Button(onClick = { pickFilesLauncher.launch(mimeTypes) }) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Select PDFs")
+                    Text("Select PDFs or Images")
                 }
             }
         } else {
@@ -109,14 +111,14 @@ fun MergeScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 OutlinedButton(
-                    onClick = { pickPdfsLauncher.launch(arrayOf("application/pdf")) },
+                    onClick = { pickFilesLauncher.launch(mimeTypes) },
                     modifier = Modifier.weight(1f)
                 ) {
                     Text("Add More")
                 }
                 Button(
                     onClick = { createPdfLauncher.launch(viewModel.suggestedFileName("Merged")) },
-                    enabled = state.mergeFiles.size >= 2,
+                    enabled = state.mergeFiles.isNotEmpty(),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text("Merge & Save")

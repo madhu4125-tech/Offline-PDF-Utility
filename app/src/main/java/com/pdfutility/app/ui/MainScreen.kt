@@ -4,7 +4,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ContentCut
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MergeType
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -28,8 +29,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.pdfutility.app.ui.components.ProcessingOverlay
 import com.pdfutility.app.ui.components.SuccessDialog
 import com.pdfutility.app.ui.screens.MergeScreen
+import com.pdfutility.app.ui.screens.OrganizeScreen
 import com.pdfutility.app.ui.screens.SecurityScreen
-import com.pdfutility.app.ui.screens.SplitScreen
+import com.pdfutility.app.ui.screens.ToolsScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -61,7 +63,8 @@ fun MainScreen(viewModel: PdfViewModel = viewModel()) {
                 PdfTab.entries.forEach { tab ->
                     val icon = when (tab) {
                         PdfTab.MERGE -> Icons.Default.MergeType
-                        PdfTab.SPLIT -> Icons.Default.ContentCut
+                        PdfTab.ORGANIZE -> Icons.Default.GridView
+                        PdfTab.TOOLS -> Icons.Default.Build
                         PdfTab.SECURITY -> Icons.Default.Lock
                     }
                     NavigationBarItem(
@@ -81,12 +84,13 @@ fun MainScreen(viewModel: PdfViewModel = viewModel()) {
         ) {
             when (state.activeTab) {
                 PdfTab.MERGE -> MergeScreen(state, viewModel)
-                PdfTab.SPLIT -> SplitScreen(state, viewModel)
+                PdfTab.ORGANIZE -> OrganizeScreen(state, viewModel)
+                PdfTab.TOOLS -> ToolsScreen(state, viewModel)
                 PdfTab.SECURITY -> SecurityScreen(state, viewModel)
             }
 
             if (state.isProcessing) {
-                ProcessingOverlay()
+                ProcessingOverlay(label = state.processingLabel)
             }
 
             if (state.lastSavedUri != null && state.lastSavedFileName != null) {
