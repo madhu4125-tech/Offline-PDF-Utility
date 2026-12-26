@@ -1,4 +1,4 @@
-name: Build APK to Releases
+name: Build M-PDF+ Release APK
 
 on:
   workflow_dispatch:
@@ -25,18 +25,35 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
+      - name: Decode release keystore (if configured)
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$RELEASE_KEYSTORE_BASE64" ]; then
+            echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build Shrunk Release APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle assembleRelease --no-daemon
+
+      - name: Clean up keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
 
       - name: Rename APK with build number
         run: |
-          mv app/build/outputs/apk/debug/app-debug.apk OfflinePDF-v2.0.${{ github.run_number }}.apk
+          mv app/build/outputs/apk/release/app-release.apk M-PDF-Plus-v3.0.${{ github.run_number }}.apk
 
       - name: Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v2.0.${{ github.run_number }}
-          name: Offline PDF Utility v2.0.${{ github.run_number }}
-          body: "Automated V2 APK build #${{ github.run_number }} (Visual Page Grid, Images+PDF Merge, Watermark, Compression, Share-To). Download the `.apk` file below."
-          files: OfflinePDF-v2.0.${{ github.run_number }}.apk
+          tag_name: v3.0.${{ github.run_number }}
+          name: M-PDF+ v3.0.${{ github.run_number }}
+          body: "Automated **M-PDF+** release APK build #${{ github.run_number }} (R8 minified, Split Pages, Offline Text Extractor, AES-256 Lock, Watermark, Compress, Visual Page Grid, Images+PDF Merge). Download the `.apk` file below."
+          files: M-PDF-Plus-v3.0.${{ github.run_number }}.apk
           fail_on_unmatched_files: true

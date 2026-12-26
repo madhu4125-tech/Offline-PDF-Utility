@@ -1,5 +1,6 @@
 package com.pdfutility.app.ui.components
 
+import android.content.ClipData
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -61,8 +62,10 @@ fun ProcessingOverlay(label: String = "Processing PDF...") {
 
 @Composable
 fun SuccessDialog(
+    title: String = "PDF Saved",
     fileName: String,
     fileUri: Uri,
+    mimeType: String = "application/pdf",
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
@@ -77,17 +80,18 @@ fun SuccessDialog(
                 modifier = Modifier.size(36.dp)
             )
         },
-        title = { Text("PDF Saved") },
+        title = { Text(title) },
         text = { Text("Saved successfully as:\n$fileName") },
         confirmButton = {
             Button(
                 onClick = {
                     val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                        type = "application/pdf"
+                        type = mimeType
                         putExtra(Intent.EXTRA_STREAM, fileUri)
+                        clipData = ClipData.newRawUri(fileName, fileUri)
                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     }
-                    context.startActivity(Intent.createChooser(shareIntent, "Share PDF"))
+                    context.startActivity(Intent.createChooser(shareIntent, "Share File"))
                 }
             ) {
                 Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(18.dp))

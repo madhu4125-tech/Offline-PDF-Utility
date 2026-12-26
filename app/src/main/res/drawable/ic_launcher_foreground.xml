@@ -4,19 +4,43 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group
-        android:scaleX="0.5"
-        android:scaleY="0.5"
-        android:translateX="27"
-        android:translateY="27">
-        <path
-            android:fillColor="#FFFFFF"
-            android:pathData="M24,14h40l20,20v60c0,4.4 -3.6,8 -8,8H24c-4.4,0 -8,-3.6 -8,-8V22C16,17.6 19.6,14 24,14z" />
-        <path
-            android:fillColor="#CCFBF1"
-            android:pathData="M64,14v20h20L64,14z" />
-        <path
-            android:fillColor="#0F172A"
-            android:pathData="M30,52h48v6H30zM30,66h48v6H30zM30,80h30v6H30z" />
-    </group>
+    <!-- Subtle card drop shadow -->
+    <path
+        android:fillColor="#28000000"
+        android:pathData="M37,26.5 L64,26.5 L75,37.5 L75,78.5 C75,81.5 72.5,84 69.5,84 L37,84 C34,84 31.5,81.5 31.5,78.5 L31.5,32 C31.5,29 34,26.5 37,26.5 Z" />
+
+    <!-- White rounded document card with top-right fold cut -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M37,25 L64,25 L75,36 L75,77 C75,80 72.5,82.5 69.5,82.5 L37,82.5 C34,82.5 31.5,80 31.5,77 L31.5,30.5 C31.5,27.5 34,25 37,25 Z" />
+
+    <!-- Subtle shadow underneath folded corner -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M64,36 L75,36 L75,41 Z" />
+
+    <!-- Folded top-right corner flap -->
+    <path
+        android:fillColor="#F1F5F9"
+        android:pathData="M64,25 L75,36 L66.5,36 C65.1,36 64,34.9 64,33.5 Z" />
+
+    <!-- Bold geometric dark slate "M" -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M39.5,43 L45,43 L53,53.2 L61,43 L66.5,43 L66.5,67 L61,67 L61,51.2 L53,61.2 L45,51.2 L45,67 L39.5,67 Z" />
+
+    <!-- White halo ring for crisp badge separation over the M -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M63.5,54.5 A10,10 0 1,0 63.5,74.5 A10,10 0 1,0 63.5,54.5 Z" />
+
+    <!-- Dark slate circular "+" badge -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M63.5,56.5 A8,8 0 1,0 63.5,72.5 A8,8 0 1,0 63.5,56.5 Z" />
+
+    <!-- White "+" mark inside the badge -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M62.15,60 L64.85,60 L64.85,63.15 L68,63.15 L68,65.85 L64.85,65.85 L64.85,69 L62.15,69 L62.15,65.85 L59,65.85 L59,63.15 L62.15,63.15 Z" />
 </vector>

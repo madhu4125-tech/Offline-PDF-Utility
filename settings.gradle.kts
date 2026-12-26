@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "OfflinePDFUtility"
+rootProject.name = "M-PDF-Plus"
 include(":app")

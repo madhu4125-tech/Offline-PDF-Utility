@@ -5,9 +5,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.MergeType
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -25,7 +23,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.pdfutility.app.R
 import com.pdfutility.app.ui.components.ProcessingOverlay
 import com.pdfutility.app.ui.components.SuccessDialog
 import com.pdfutility.app.ui.screens.MergeScreen
@@ -47,10 +47,18 @@ fun MainScreen(viewModel: PdfViewModel = viewModel()) {
         }
     }
 
+    LaunchedEffect(state.infoMessage) {
+        val msg = state.infoMessage
+        if (msg != null) {
+            snackbarHostState.showSnackbar(msg)
+            viewModel.clearInfo()
+        }
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Offline PDF Utility") },
+                title = { Text("M-PDF+") },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface,
                     titleContentColor = MaterialTheme.colorScheme.onSurface
@@ -61,16 +69,23 @@ fun MainScreen(viewModel: PdfViewModel = viewModel()) {
         bottomBar = {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
                 PdfTab.entries.forEach { tab ->
-                    val icon = when (tab) {
-                        PdfTab.MERGE -> Icons.Default.MergeType
-                        PdfTab.ORGANIZE -> Icons.Default.GridView
-                        PdfTab.TOOLS -> Icons.Default.Build
-                        PdfTab.SECURITY -> Icons.Default.Lock
-                    }
                     NavigationBarItem(
                         selected = state.activeTab == tab,
                         onClick = { viewModel.selectTab(tab) },
-                        icon = { Icon(icon, contentDescription = tab.title) },
+                        icon = {
+                            when (tab) {
+                                PdfTab.MERGE -> Icon(
+                                    painter = painterResource(id = R.drawable.ic_merge_type),
+                                    contentDescription = tab.title
+                                )
+                                PdfTab.ORGANIZE -> Icon(
+                                    painter = painterResource(id = R.drawable.ic_grid_view),
+                                    contentDescription = tab.title
+                                )
+                                PdfTab.TOOLS -> Icon(Icons.Default.Build, contentDescription = tab.title)
+                                PdfTab.SECURITY -> Icon(Icons.Default.Lock, contentDescription = tab.title)
+                            }
+                        },
                         label = { Text(tab.title) }
                     )
                 }
@@ -95,8 +110,10 @@ fun MainScreen(viewModel: PdfViewModel = viewModel()) {
 
             if (state.lastSavedUri != null && state.lastSavedFileName != null) {
                 SuccessDialog(
+                    title = state.lastSavedTitle,
                     fileName = state.lastSavedFileName!!,
                     fileUri = state.lastSavedUri!!,
+                    mimeType = state.lastSavedMimeType,
                     onDismiss = { viewModel.dismissSuccessDialog() }
                 )
             }

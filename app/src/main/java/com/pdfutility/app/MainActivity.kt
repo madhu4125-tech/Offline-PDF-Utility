@@ -1,5 +1,6 @@
 package com.pdfutility.app
 
+import android.content.ContentResolver
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -10,7 +11,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import com.pdfutility.app.ui.MainScreen
 import com.pdfutility.app.ui.PdfViewModel
-import com.pdfutility.app.ui.theme.OfflinePdfTheme
+import com.pdfutility.app.ui.theme.MPdfPlusTheme
 
 class MainActivity : ComponentActivity() {
 
@@ -21,7 +22,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         handleIncomingShareIntent(intent)
         setContent {
-            OfflinePdfTheme {
+            MPdfPlusTheme {
                 MainScreen(viewModel = pdfViewModel)
             }
         }
@@ -35,8 +36,11 @@ class MainActivity : ComponentActivity() {
 
     private fun handleIncomingShareIntent(intent: Intent?) {
         if (intent == null) return
+        val action = intent.action ?: return
+        if (action != Intent.ACTION_SEND && action != Intent.ACTION_SEND_MULTIPLE) return
+
         val uris = mutableListOf<Uri>()
-        when (intent.action) {
+        when (action) {
             Intent.ACTION_SEND -> {
                 val uri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
@@ -44,7 +48,9 @@ class MainActivity : ComponentActivity() {
                     @Suppress("DEPRECATION")
                     intent.getParcelableExtra(Intent.EXTRA_STREAM)
                 }
-                if (uri != null) uris.add(uri)
+                if (uri != null && uri.scheme == ContentResolver.SCHEME_CONTENT) {
+                    uris.add(uri)
+                }
             }
             Intent.ACTION_SEND_MULTIPLE -> {
                 val list = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -53,9 +59,17 @@ class MainActivity : ComponentActivity() {
                     @Suppress("DEPRECATION")
                     intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM)
                 }
-                if (!list.isNullOrEmpty()) uris.addAll(list)
+                list?.filter { it.scheme == ContentResolver.SCHEME_CONTENT }?.let {
+                    uris.addAll(it)
+                }
             }
         }
+
+        // Consume intent so configuration changes (rotation) don't re-add shared files.
+        intent.action = null
+        intent.removeExtra(Intent.EXTRA_STREAM)
+        intent.clipData = null
+
         if (uris.isNotEmpty()) {
             pdfViewModel.handleSharedUris(uris)
         }

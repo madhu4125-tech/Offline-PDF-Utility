@@ -24,7 +24,7 @@ private val LightColors = lightColorScheme(
 )
 
 @Composable
-fun OfflinePdfTheme(content: @Composable () -> Unit) {
+fun MPdfPlusTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = LightColors,
         content = content
